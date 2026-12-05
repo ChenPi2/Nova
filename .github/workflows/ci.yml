@@ -23,7 +23,7 @@ jobs:
       - name: Unit tests
         run: ctest --test-dir build --output-on-failure
       - name: End-to-end smoke test
-        run: ./scripts/smoke_test.sh ./build/nova_server 18080
+        run: bash ./scripts/smoke_test.sh ./build/nova_server 18080
       - name: Upload server log on failure
         if: failure()
         uses: actions/upload-artifact@v4
