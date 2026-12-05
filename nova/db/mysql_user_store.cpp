@@ -15,6 +15,10 @@ namespace {
 const char* kSelectColumns =
     "SELECT id,name,email,salt,password_hash,created_at FROM users ";
 
+// 1062 = ER_DUP_ENTRY（唯一键冲突）。MySQL 8.0 / MariaDB 的 mysql.h 不一定带出
+// mysqld_error.h 里的服务端错误码宏，直接用数值避免依赖发行版头文件差异。
+constexpr unsigned int kErrDupEntry = 1062;
+
 std::string q(MYSQL* conn, const std::string& s) {
     return "'" + sql_escape(conn, s) + "'";
 }
@@ -86,7 +90,7 @@ public:
         long long id = 0;
         if (!sql_exec(c, sql, &err, nullptr, &id)) {
             // 1062 ER_DUP_ENTRY：唯一键冲突，应用层据此返回 409
-            if (mysql_errno(c) == ER_DUP_ENTRY) return StoreStatus::kConflict;
+            if (mysql_errno(c) == kErrDupEntry) return StoreStatus::kConflict;
             NOVA_LOG_ERROR(std::string("db insert: ") + err);
             return StoreStatus::kError;
         }
