@@ -24,7 +24,8 @@ namespace {
 constexpr uint32_t kConnEvents = EPOLLIN | EPOLLET | EPOLLONESHOT | EPOLLRDHUP;
 }
 
-Server::Server(ServerConfig config) : config_(std::move(config)) {}
+Server::Server(ServerConfig config)
+    : config_(std::move(config)), cache_(Cache::create_memory(100000)) {}
 
 Server::~Server() {
     if (listen_fd_ >= 0) ::close(listen_fd_);
@@ -103,7 +104,8 @@ bool Server::init() {
 
     // 7) 组件
     static_files_ = std::make_shared<StaticFileHandler>(config_.static_root, true);
-    cache_ = Cache::create_memory(100000);
+    // 构造时已建好默认内存缓存；这里只兜底，不能覆盖 set_cache() 注入的 Redis 后端
+    if (!cache_) cache_ = Cache::create_memory(100000);
     limiter_ = std::make_shared<TokenBucketLimiter>(config_.rate_limit_per_sec,
                                                     config_.rate_limit_burst);
     install_default_middleware();
