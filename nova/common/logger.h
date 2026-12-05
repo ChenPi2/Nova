@@ -1,6 +1,5 @@
 // nova/common/logger.h —— 线程安全日志（header-only）
-// 说明：这是同步写日志版本。原版 TinyWebServer 用的是异步日志（block_queue），
-//      两版对比与取舍见 learning/week-02-*.md 的「异步日志」小节。
+// 同步写日志：每行加锁后直接写 FILE*，避免引入后台写线程。
 #pragma once
 
 #include <atomic>

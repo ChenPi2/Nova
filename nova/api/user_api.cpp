@@ -18,7 +18,7 @@ UserApi::UserApi(std::shared_ptr<Cache> cache, std::string jwt_secret, int jwt_t
 }
 
 std::string UserApi::hash_password(const std::string& salt, const std::string& password) {
-    // 演示用：sha256(salt + password)。生产应使用 bcrypt / argon2（慢哈希，抗暴力破解）
+    // sha256(salt + password)。生产环境应替换为 bcrypt / argon2
     return sha256_hex(salt + password);
 }
 
@@ -141,7 +141,7 @@ void UserApi::handle_login(Context& ctx) {
 
     std::string token = Jwt::sign_simple(std::to_string(u.id), jwt_secret_, jwt_ttl_seconds_,
                                          {{"name", u.name}});
-    // 会话信息写缓存（演示 Redis/内存缓存用法；生产可用于强制下线）
+    // 会话信息写缓存，便于按 token 主动失效
     if (cache_ != nullptr) {
         cache_->set("session:" + std::to_string(u.id), token, jwt_ttl_seconds_);
     }
@@ -288,7 +288,7 @@ void UserApi::handle_delete(Context& ctx) {
 }
 
 // ---------------------------------------------------------------------------
-// 缓存 KV（演示 Cache 抽象层：内存 or Redis 都走同一份代码）
+// 缓存 KV：内存与 Redis 后端共用同一份实现
 // ---------------------------------------------------------------------------
 
 void UserApi::handle_kv_get(Context& ctx) {

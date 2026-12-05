@@ -1,9 +1,7 @@
 // nova/net/event_loop.h —— epoll 事件循环（Reactor）
-// 设计说明（和原版 TinyWebServer 的差别，面试可讲）：
-//   1. 定时器用 timerfd 而不是 SIGALRM —— 定时变成普通 fd 可读事件，不用信号；
-//   2. 优雅退出用 signalfd 而不是 self-pipe —— 同样把信号变成 fd 事件；
-//   3. 回调集中注册（set_io_callback），EventLoop 不维护 fd → 回调的映射表，
-//      因此工作线程直接调 mod_fd 重新武装 EPOLLONESHOT 是安全的。
+// 定时器走 timerfd，退出信号走 signalfd，两者都作为普通 fd 的可读事件进 epoll。
+// 回调由外部集中注册，EventLoop 不维护 fd 到回调的映射，工作线程可直接 mod_fd
+// 重新武装 EPOLLONESHOT。
 #pragma once
 
 #include <atomic>

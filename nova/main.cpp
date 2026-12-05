@@ -192,7 +192,7 @@ int main(int argc, char** argv) {
         ctx.json(200, j);
     });
 
-    // 运行指标（面试可讲：可观测性）
+    // 运行指标
     const auto started_at = std::chrono::steady_clock::now();
     server.router().get("/api/v1/stats", [&server, started_at, user_store](nova::Context& ctx) {
         auto uptime = std::chrono::duration_cast<std::chrono::seconds>(

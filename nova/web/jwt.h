@@ -1,6 +1,6 @@
-// nova/web/jwt.h —— 自研 JWT（HS256），不依赖 OpenSSL
+// nova/web/jwt.h —— HS256 JWT，不依赖 OpenSSL
 // 组成：base64url(header) "." base64url(payload) "." base64url(HMAC-SHA256(前两段, secret))
-// 面试要能讲清：为什么签名能防篡改、为什么 exp 必须服务端校验
+// exp 由服务端校验，签名校验失败一律视为无效 token。
 #pragma once
 
 #include <map>

@@ -1,6 +1,5 @@
-// nova/net/thread_pool.h —— 基于 std::thread 的线程池（header-only）
-// 对比原版：原版用 pthread + 信号量 + 模板队列；这里用 C++17 标准库，等价但更短。
-// 两者原理一样：任务队列 + 互斥锁 + 条件变量 + N 个阻塞等待的 worker。
+// nova/net/thread_pool.h —— 固定大小线程池（header-only）
+// 任务队列 + 互斥锁 + 条件变量 + N 个阻塞等待的 worker。
 #pragma once
 
 #include <atomic>

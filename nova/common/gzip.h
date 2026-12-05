@@ -1,6 +1,5 @@
 // nova/common/gzip.h —— gzip 压缩（可选依赖 zlib）
-// 编译期由 CMake 决定：找到 zlib 就定义 NOVA_WITH_ZLIB，否则 gzip_available() == false，
-// 全项目自动降级（不压缩），代码不用改一行。
+// 找到 zlib 时定义 NOVA_WITH_ZLIB；否则 gzip_available() 返回 false，响应不压缩。
 #pragma once
 
 #include <string>
