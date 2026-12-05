@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>简历 - 2027届 C++ 开发 / 测试开发实习</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif;
+    color: #1b1b1b;
+    background: #e9edf2;
+    font-size: 11pt;
+    line-height: 1.62;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 15mm 17mm 13mm;
+    margin: 16px auto;
+    background: #fff;
+    box-shadow: 0 2px 18px rgba(0,0,0,.16);
+    overflow: hidden;
+  }
+
+  /* ---------- 头部 ---------- */
+  .header { display: flex; justify-content: space-between; align-items: flex-start;
+            border-bottom: 2px solid #1b1b1b; padding-bottom: 5mm; margin-bottom: 6mm; }
+  .h-left { flex: 1; min-width: 0; }
+  .name { font-size: 26pt; font-weight: 700; letter-spacing: 2px; line-height: 1.2; }
+  .intent { font-size: 11.5pt; font-weight: 600; margin-top: 2mm; }
+  .meta { font-size: 10pt; color: #333; margin-top: 3mm; }
+  .meta div { margin-top: 1.3mm; }
+  .photo {
+    width: 26mm; height: 36mm; margin-left: 6mm;
+    border: 1px dashed #999; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9pt; color: #aaa; text-align: center;
+  }
+  .photo span { line-height: 1.4; }
+
+  /* ---------- 可编辑字段 ---------- */
+  .fill { display: inline-block; min-width: 24mm; border-bottom: 1px solid #555;
+          padding: 0 1mm 0.5mm; outline: none; }
+  .fill:empty::before { content: attr(data-ph); color: #b0b0b0; }
+  .fill:focus { background: #fff8d8; border-bottom-color: #b8860b; }
+  .name .fill { min-width: 40mm; border-bottom-width: 2px; }
+
+  /* ---------- 区块 ---------- */
+  section { margin-bottom: 6mm; }
+  h2 { font-size: 12.5pt; font-weight: 700; margin: 0 0 2.8mm;
+       border-left: 3px solid #1b1b1b; padding-left: 2.5mm; line-height: 1.2; }
+  .row { display: flex; justify-content: space-between; gap: 4mm; }
+  .school { font-weight: 600; }
+  .courses { font-size: 10pt; color: #444; margin-top: 1.5mm; }
+
+  .proj-title { font-size: 11.5pt; font-weight: 700; }
+  .proj-tag { font-size: 9.5pt; font-weight: 400; color: #555; margin-left: 2mm; }
+  .proj-desc { margin: 2mm 0 2.8mm; padding-left: 3mm; border-left: 2px solid #ddd;
+               font-size: 10.5pt; color: #333; }
+  .label { font-weight: 700; font-size: 10.5pt; }
+  .tech { font-size: 10pt; color: #333; margin: 1.5mm 0 2.8mm; }
+  ul { margin: 1.2mm 0 0; padding-left: 5.5mm; }
+  li { margin-bottom: 1.8mm; }
+  .sub { font-size: 10pt; color: #444; }
+  .plan { font-size: 10pt; margin-top: 2.6mm; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt;
+         background: #f2f2f2; padding: 0 0.8mm; }
+
+  /* ---------- 屏幕工具条（不打印） ---------- */
+  .toolbar {
+    max-width: 210mm; margin: 16px auto 0; padding: 10px 16px;
+    background: #fff; border: 1px solid #d5dbe3; border-radius: 6px;
+    font-size: 10pt; color: #333; line-height: 1.7;
+  }
+  .toolbar b { color: #b8860b; }
+  .btn { display: inline-block; margin-left: 6px; padding: 4px 14px;
+         background: #1b1b1b; color: #fff; border: 0; border-radius: 4px;
+         font-size: 10pt; cursor: pointer; font-family: inherit; }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    .toolbar { display: none; }
+    .fill { border-bottom-color: #333; background: none; }
+    .fill:empty::before { content: none; }
+    .fill:empty { border-bottom: 1px solid #333; }
+    .photo { border: 1px solid #bbb; color: #bbb; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <b>①</b> 直接点击简历里带下划线的空位填写 <b>姓名 / 电话 / 邮箱 / GitHub / 学校</b>（照片位置留框，打印后贴一寸照）。
+  <b>②</b> 填完按 <button class="btn" onclick="window.print()">打印 / 存 PDF</button>，
+  打印设置里 <b>边距选「无」、缩放 100%</b>，一页 A4。<br>
+  <b>③</b> 「验证与效果」里的数字按你实跑结果改，<b>别照抄、别编</b>。投测开岗时无需改动，本版已按双轨写好。
+</div>
+
+<div class="page">
+
+  <div class="header">
+    <div class="h-left">
+      <div class="name"><span class="fill" contenteditable="true" data-ph="填写姓名"></span></div>
+      <div class="intent">求职意向：C++ 开发实习生（服务端 / 基础架构）/ 测试开发实习生</div>
+      <div class="meta">
+        <div>电话：<span class="fill" contenteditable="true" data-ph="填写电话"></span>
+             ｜ 邮箱：<span class="fill" contenteditable="true" data-ph="填写邮箱"></span></div>
+        <div>GitHub：<span class="fill" contenteditable="true" data-ph="填写仓库链接"></span></div>
+        <div>期望地点：<span class="fill" contenteditable="true" data-ph="北京 / 石家庄"></span>
+             ｜ 可实习 6 个月内，可尽快到岗 ｜ 2027 届</div>
+      </div>
+    </div>
+    <div class="photo"><span>照片<br>（一寸）</span></div>
+  </div>
+
+  <section>
+    <h2>教育背景</h2>
+    <div class="row">
+      <div><span class="school fill" contenteditable="true" data-ph="填写学校全称"></span>
+           ｜ <span class="fill" contenteditable="true" data-ph="专业">计算机科学与技术（本科）</span></div>
+      <div>2023.09 – 2027.06</div>
+    </div>
+    <div class="courses">相关课程：C++ 程序设计、操作系统、计算机网络、数据结构</div>
+  </section>
+
+  <section>
+    <h2>项目经历</h2>
+    <div><span class="proj-title">Nova · Linux 网络并发框架（一期：Reactor 核心）</span>
+         <span class="proj-tag">2026.09 – 至今 ｜ 在研</span></div>
+    <div class="proj-desc">
+      基于 epoll 与线程池实现 Reactor 模型的 TCP 网络层。主线程负责事件监听与读取，业务处理封装为任务投递线程池，I/O 与计算解耦。当前已完成并发核心，HTTP 层按周迭代中。
+    </div>
+    <div class="tech"><span class="label">技术栈：</span>
+      C++17 / Linux 系统编程 / socket / epoll / 非阻塞 I/O / pthread / mutex + condition_variable / RAII / CMake / Git
+    </div>
+
+    <div class="label">主要工作</div>
+    <ul>
+      <li>实现非阻塞监听与 <code>accept</code> 收尽循环，处理 <code>EAGAIN</code> / <code>EINTR</code> / <code>SIGPIPE</code>，配置 <code>SO_REUSEADDR</code>；定位并修复「监听 fd 未设非阻塞导致主线程在收尽循环中卡死」的问题</li>
+      <li>基于 epoll 事件循环分发读写事件，主线程只 <code>recv</code>，任务以 <code>std::function&lt;void()&gt;</code> 投递线程池，业务逻辑可替换、不写死回显</li>
+      <li>手写固定大小线程池：<code>std::queue</code> + <code>mutex</code> + <code>condition_variable</code>（<code>while</code> 防虚假唤醒）、<code>try/catch</code> 兜住任务异常、花括号缩小临界区</li>
+      <li>编写 10 路并发验证脚本（shell + <code>nc</code>）复现「多 worker 并发 <code>send</code> 同一连接导致回显数据交错」的 bug，按 fd 取模实现 64 路写锁分片修复，复测无交错</li>
+    </ul>
+
+    <div class="label" style="margin-top:2mm">验证与效果</div>
+    <ul class="sub">
+      <li>10 路并发连接回显完整，同连接并发写无数据交错（可现场用脚本复现演示）</li>
+      <li>线程池 <span class="fill" contenteditable="true" data-ph="填任务数"></span> 任务 /
+          <span class="fill" contenteditable="true" data-ph="填 worker 数"></span> worker 全部执行完成，队列清空后正常析构退出，不卡死</li>
+      <li>单文件零外部依赖（仅 C++17 标准库 + pthread），<code>make</code> 零错误零警告，连续运行 5 分钟无崩溃</li>
+    </ul>
+
+    <div class="plan"><span class="label">后续计划（在研）：</span>
+      HTTP 解析 → HTTP/1.1 语义（keep-alive / 206 / 304）→ 路由与中间件 → 工程化与压测</div>
+  </section>
+
+  <section>
+    <h2>专业技能</h2>
+    <ul>
+      <li>熟悉 C++ 基础与 STL 常用容器，了解 RAII、lambda 捕获与对象生命周期</li>
+      <li>熟悉 Linux 系统编程：socket API、epoll、非阻塞 I/O、进程线程、互斥锁与条件变量</li>
+      <li>掌握 TCP/IP 与 HTTP 基础、多线程同步与生产者消费者模型</li>
+      <li>掌握常用调试与排查手段：gdb 断点、日志定位、编写脚本复现并发问题</li>
+      <li>使用 Git 做版本管理，熟悉 Makefile，了解 CMake 基本构建流程</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+  document.querySelectorAll('[contenteditable]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (el.textContent.trim() === '' && el.children.length === 0) el.innerHTML = '';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova · C++17 HTTP Server</title>
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --bg:#ffffff; --accent:#0969da; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         color: var(--fg); background: var(--bg); line-height: 1.65; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+  h2 { font-size: 18px; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
+  pre { background:#f6f8fa; border:1px solid var(--line); border-radius:6px; padding:12px 14px; overflow:auto; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .card b { display:block; margin-bottom:4px; }
+  .card span { color: var(--muted); font-size: 13px; }
+  button { font: inherit; padding:6px 14px; border:1px solid var(--line); background:#f6f8fa;
+           border-radius:6px; cursor:pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  #out { margin-top:12px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nova</h1>
+  <div class="sub">C++17 高并发 HTTP/1.1 服务器 · epoll reactor + 线程池 + 路由 + 中间件 + JWT</div>
+
+  <h2>已实现的协议特性</h2>
+  <div class="grid">
+    <div class="card"><b>keep-alive</b><span>HTTP/1.1 长连接，默认复用连接</span></div>
+    <div class="card"><b>Range / 206</b><span>bytes= 单段范围请求，支持断点续传</span></div>
+    <div class="card"><b>gzip</b><span>gzip_static 预压缩 + 动态压缩（有 zlib 时）</span></div>
+    <div class="card"><b>ETag / 304</b><span>If-None-Match 与 If-Modified-Since 协商缓存</span></div>
+    <div class="card"><b>chunked</b><span>Transfer-Encoding: chunked 请求体解码</span></div>
+    <div class="card"><b>HEAD / OPTIONS</b><span>HEAD 不返回 body；OPTIONS 支持 CORS 预检</span></div>
+  </div>
+
+  <h2>试一下接口</h2>
+  <pre id="cmd">curl -i http://127.0.0.1:8080/api/v1/health</pre>
+  <button onclick="probe()">发送 /api/v1/health</button>
+  <button onclick="stats()">发送 /api/v1/stats</button>
+  <pre id="out">（点击按钮查看响应）</pre>
+
+  <h2>RESTful API</h2>
+  <pre>POST   /api/v1/auth/register   {"name":"alice","email":"a@x.com","password":"secret1"}
+POST   /api/v1/auth/login      {"email":"a@x.com","password":"secret1"}   → {token}
+GET    /api/v1/users/me        -H "Authorization: Bearer &lt;token&gt;"
+GET    /api/v1/users?page=1&amp;size=10
+GET    /api/v1/users/:id
+PUT    /api/v1/users/:id       {"name":"new name"}
+DELETE /api/v1/users/:id
+GET    /api/v1/kv/:key         缓存读
+PUT    /api/v1/kv/:key?ttl=60  缓存写（body 为纯文本）</pre>
+
+  <script>
+    async function show(url) {
+      const el = document.getElementById('out');
+      try {
+        const r = await fetch(url);
+        const text = await r.text();
+        el.textContent = 'HTTP ' + r.status + '\n\n' + text;
+      } catch (e) {
+        el.textContent = '请求失败: ' + e;
+      }
+    }
+    function probe() { show('/api/v1/health'); }
+    function stats() { show('/api/v1/stats'); }
+  </script>
+</main>
+</body>
+</html>

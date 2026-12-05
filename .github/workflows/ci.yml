@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  build-test:
+    name: Build & Test (Ubuntu)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake zlib1g-dev libhiredis-dev libmysqlclient-dev curl netcat-openbsd
+      - name: Configure (warnings as errors)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DNOVA_BUILD_TESTS=ON -DNOVA_WERROR=ON
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+      - name: Unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: End-to-end smoke test
+        run: ./scripts/smoke_test.sh ./build/nova_server 18080
+      - name: Upload server log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-smoke-log
+          path: /tmp/nova-smoke.log
+          if-no-files-found: ignore
+
+  sanitizers:
+    name: ASan + UBSan
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake zlib1g-dev libhiredis-dev libmysqlclient-dev
+      - name: Configure with sanitizers
+        run: cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DNOVA_BUILD_TESTS=ON -DNOVA_SANITIZE=address,undefined
+      - name: Build
+        run: cmake --build build-asan -j"$(nproc)"
+      - name: Run tests under sanitizers
+        env:
+          ASAN_OPTIONS: detect_leaks=1:abort_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ctest --test-dir build-asan --output-on-failure
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -f deploy/Dockerfile -t nova-server:ci .
+      - name: Run container and check health
+        run: |
+          docker run -d --name nova-ci -p 8080:8080 nova-server:ci \
+            -p 8080 -r /app/www --jwt-secret ci-secret
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/v1/health; then ok=1; break; fi
+            sleep 1
+          done
+          [ "${ok:-0}" = "1" ] || { docker logs nova-ci; exit 1; }
+          docker rm -f nova-ci

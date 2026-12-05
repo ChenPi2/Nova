@@ -1,0 +1,27 @@
+# 构建产物
+build/
+build-*/
+nova_server
+nova_tests
+*.o
+*.a
+*.so
+*.d
+
+# 运行日志
+*.log
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+
+# 编辑器 / 系统（保留随仓库走的 include 路径配置）
+.vscode/*
+!.vscode/c_cpp_properties.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

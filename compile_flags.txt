@@ -1,0 +1,3 @@
+-std=c++17
+-D_GNU_SOURCE
+-pthread
