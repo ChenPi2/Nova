@@ -55,8 +55,12 @@ curl -fsS "$BASE/api/v1/users/me" -H "Authorization: Bearer $TOKEN" | grep -q '"
     || fail "me"
 
 echo "== 7. keep-alive: 两次请求复用同一连接 =="
-curl -fsS -o /dev/null -w '%{http_code} ' "$BASE/api/v1/health" "$BASE/api/v1/health" | grep -q '200 200' \
-    || fail "keep-alive"
+# 两个 URL 必须配两个 -o，否则第二个响应体会打到 stdout 冲断 -w 输出。
+# num_connects: 首次为 1，复用连接时为 0 —— 这样才是真正在验证 keep-alive。
+KA=$(curl -fsS -o /dev/null -o /dev/null -w '%{http_code} %{num_connects}\n' \
+        "$BASE/api/v1/health" "$BASE/api/v1/health") || fail "keep-alive"
+grep -q '^200 1$' <<< "$KA" || fail "keep-alive: first request failed"
+grep -q '^200 0$' <<< "$KA" || fail "keep-alive: connection not reused"
 
 echo "== 8. ETag -> 304 =="
 ETAG=$(curl -sI "$BASE/" | tr -d '\r' | sed -n 's/^ETag: //p')
